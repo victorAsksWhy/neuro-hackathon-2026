@@ -16,14 +16,16 @@
         <div id="tooltip" class="tooltip hidden">
             <h3 id="tt-name"></h3>
             <p id="tt-function"></p>
+            <hr id="optionalHR" class="hidden" />
+            <p id="tt-alzheimereffectstate"></p>
         </div>
         <br />
         <hr />
-        <br>
+        <br />
         <div class="centered-box">
             <h2 class="hero-text">Brain Stage</h2>
             <label for="color-select">Current brain health:</label>
-            <br><br>
+            <br /><br />
             <select id="color-select">
                 <option value="0">Healthy</option>
                 <option value="1">Early Stage Alzheimer's</option>
@@ -40,6 +42,11 @@
             </ul>
         </div>
     </body>
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("color-select").selectedIndex = 0;
+        });
+    </script>
     <script src="brain.js"></script>
     <script src="app.js"></script>
 </html>
