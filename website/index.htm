@@ -2,65 +2,72 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Alzheimer’s and the brain | Brain Atlas</title>
-        <link rel="icon" href="brain.svg" />
         <link rel="stylesheet" href="app.css" />
-        <script src="brain.js" defer></script>
-        <script src="app.js" defer></script>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Alzheimer's and the brain</title>
     </head>
     <body>
-        <header class="masthead">
-            <div class="wrap">
-                <h1>Alzheimer’s and the brain</h1>
-                <p>
-                    By Victor Pan &amp; Kinzom Jaiswal<br />
-                    <small>Edited and designed by Hoa Vo :3</small>
-                </p>
-            </div>
+        <h1 class="hero-text">
+            The affect of Alzheimer's disease on parts of the brain
+        </h1>
+        <header>
+            <p>
+                Created for the
+                <strong>NeuroQuest - Exploring the Science of the Mind</strong>
+                Hackathon
+            </p>
+            <a href="https://neuro-quest.devpost.com/"
+                ><img
+                    src="./assets/full_width.png"
+                    alt="Hackathon placeholder image"
+            /></a>
+
+            <section>
+                <h3>About Us</h3>
+                <p>Placeholder about us section.</p>
+            </section>
         </header>
-        <main class="wrap">
-            <div class="stages" role="radiogroup" aria-label="Alzheimer’s stage">
-                <label>
-                    <input type="radio" name="stage" value="0" checked />
-                    <span>Healthy<span class="long"> brain</span></span>
-                </label>
-                <label>
-                    <input type="radio" name="stage" value="1" />
-                    <span>Early<span class="long"> stage</span></span>
-                </label>
-                <label>
-                    <input type="radio" name="stage" value="2" />
-                    <span>Middle<span class="long"> stage</span></span>
-                </label>
-                <label>
-                    <input type="radio" name="stage" value="3" />
-                    <span>Late<span class="long"> stage</span></span>
-                </label>
-            </div>
-            <div class="atlas">
-                <figure>
-                    <figcaption class="toolbar">
-                        Sagittal cross section
-                        <label class="switch">
-                            Labels
-                            <input type="checkbox" id="labels" checked />
-                        </label>
-                    </figcaption>
-                    <div id="container"></div>
-                </figure>
-                <section class="regions">
-                    <h2>Brain regions</h2>
-                    <p id="hint" aria-live="polite"></p>
-                    <ul id="region-list"></ul>
-                    <aside id="tooltip" hidden>
-                        <h2></h2>
-                        <p></p>
-                        <h3></h3>
-                        <p></p>
-                    </aside>
-                </section>
-            </div>
-        </main>
+        <h3 class="hero-text">By Victor Pan & Kinzom Jaiswal</h3>
+        <h2 class="hero-text">Interactive Diagram (Sagittal Cross Section)</h2>
+        <div id="container" class="brain-wrapper"></div>
+        <div id="tooltip" class="tooltip hidden">
+            <h3 id="tt-name"></h3>
+            <p id="tt-function"></p>
+            <hr id="optionalHR" class="hidden" />
+            <p id="tt-alzheimereffectstate"></p>
+        </div>
+        <br />
+        <hr />
+        <br />
+        <div class="centered-box">
+            <h2 class="hero-text">Brain Stage</h2>
+            <label for="color-select">Current brain health:</label>
+            <br /><br />
+            <select id="color-select">
+                <option value="0">Healthy</option>
+                <option value="1">Early Stage Alzheimer's</option>
+                <option value="2">Middle Stage Alzheimer's</option>
+                <option value="3">Late Stage Alzheimer's</option>
+            </select>
+            <p id="main">Healthy PH</p>
+            <ul>
+                <li class="factsli">ph healthy 1</li>
+                <li class="factsli">ph healthy 2</li>
+                <li class="factsli">ph healthy 3</li>
+                <li class="factsli">ph healthy 4</li>
+                <li class="factsli">ph healthy 5</li>
+            </ul>
+        </div>
+        <footer>
+            <p>By Victor Pan & Kinzom Jaiswal</p>
+            <a href="worksCited.html">Works Cited</a>
+        </footer>
     </body>
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("color-select").selectedIndex = 0;
+        });
+    </script>
+    <script src="brain.js"></script>
+    <script src="app.js"></script>
 </html>
