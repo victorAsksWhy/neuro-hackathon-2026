@@ -1,19 +1,13 @@
-let globalDropdownStateNum = 0;
-const tooltip = document.getElementById("tooltip");
-const ttName = document.getElementById("tt-name");
-const ttFunction = document.getElementById("tt-function");
-const ttEffect = document.getElementById("tt-alzheimereffectstate");
-const opthr = document.getElementById("optionalHR");
-const skibidi = {
+const regions = {
     frontalLobe: {
         name: "Frontal Lobe",
-        func: `The Frontal Lobe is responsible for executive function, which includes planning and organization, as well as voluntary 
+        func: `The Frontal Lobe is responsible for executive function, which includes planning and organization, as well as voluntary
         movement. It also controls personality and social skills.`,
         alzStages: [
             "",
             "In early stage Alzheimer's, executive function for complex tasks like paying bills or following multi-step instructions declines. Working memory becomes weaker.",
-            "In middle stage Alzheimer's, the ability to make safe decisions, such as choosing appropriate clothing, become strongly impaired. Personality and social behavior changes drastically.",
-            "In late stage Alzheimer's, patients often lose the ablity to speak or move voluntarily, and totally lose executive function.s",
+            "In middle stage Alzheimer's, the ability to make safe decisions, such as choosing appropriate clothing, becomes strongly impaired. Personality and social behavior change drastically.",
+            "In late stage Alzheimer's, patients often lose the ability to speak or move voluntarily, and totally lose executive function.",
         ],
     },
     parietalLobe: {
@@ -23,8 +17,8 @@ const skibidi = {
         alzStages: [
             "",
             "In early stage Alzheimer's, patients experience trouble navigating and working with numbers. They may struggle to find their way even in familiar spaces.",
-            "In middle stage Alzheimer's, patients suffer from apraxia, or the loss of learned motor skills. They can also become severley disoriented.",
-            "In late stage Alzheimer's, invdividuals lose awareness of their phyiscal surroundings and location, and may have difficulty communicating and understanding.",
+            "In middle stage Alzheimer's, patients suffer from apraxia, or the loss of learned motor skills. They can also become severely disoriented.",
+            "In late stage Alzheimer's, individuals lose awareness of their physical surroundings and location, and may have difficulty communicating and understanding.",
         ],
     },
     occipitalLobe: {
@@ -34,8 +28,8 @@ const skibidi = {
         alzStages: [
             "",
             "In early stages of Alzheimer's disease, the occipital lobe is largely intact, being affected later than the temporal and parietal lobes.",
-            "Later on, in the middle stages, depth perception can be severley weakened, which leads to a danger of falls, and patients may have trouble recognizing faces and objects. This is known as visual agnosia.",
-            "Cortical shrinkage will eventual reach the occipital lobe, disrupting visual processing. Even if the eyes are healthy, signals can no longer be interpreted or understood.",
+            "Later on, in the middle stages, depth perception can be severely weakened, which leads to a danger of falls, and patients may have trouble recognizing faces and objects. This is known as visual agnosia.",
+            "Cortical shrinkage will eventually reach the occipital lobe, disrupting visual processing. Even if the eyes are healthy, signals can no longer be interpreted or understood.",
         ],
     },
     temporalLobe: {
@@ -80,78 +74,125 @@ const skibidi = {
         ],
     },
 };
-const brainStageData = {
-    0: {
-        main: "Healthy PH", //ensure default value matches this!
-        bl: [
-            "ph healthy 1",
-            "ph healthy 2",
-            "ph healthy 3",
-            "ph healthy 4",
-            "ph healthy 5",
-        ],
-    },
-    1: {
-        main: "Early Alzheimer's PH", //ensure default value matches this!
-        bl: ["ph ea 1", "ph eah 2", "ph ea 3", "ph ea 4", "ph ea 5"],
-    },
-    2: {
-        main: "Middle Alzheimer's PH", //ensure default value matches this!
-        bl: ["ph ma 1", "ph ma 2", "ph ma 3", "ph ma 4", "ph ma 5"],
-    },
-    3: {
-        main: "Late Alzheimer's PH", //ensure default value matches this!
-        bl: ["ph la 1", "ph la 2", "ph la 3", "ph la 4", "ph la 5"],
-    },
+
+// Text positions and leader lines use the diagram's viewBox.
+const labels = {
+    frontalLobe: [4, 50, 34, 65, 142, 123],
+    parietalLobe: [625, 50, 591, 65, 466, 113],
+    occipitalLobe: [688, 175, 654, 224, 539, 215],
+    temporalLobe: [14, 407, 67, 369, 276, 364],
+    cingulateGyrus: [-59, 190, -27, 240, 143, 204],
+    cerebellum: [633, 458, 603, 429, 532, 400],
+    locusCoeruleus: [211, 488, 269, 453, 379, 316],
 };
-document.getElementById("container").innerHTML = brainSvg;
-document.querySelectorAll(".region").forEach((region) => {
-    console.log("found a region!");
-    region.addEventListener("mouseenter", () => {
-        console.log("mouse enterED!", region.id);
-        ttName.textContent = skibidi[region.id].name;
-        ttFunction.textContent = skibidi[region.id].func;
-        ttEffect.textContent =
-            skibidi[region.id].alzStages[globalDropdownStateNum];
-        tooltip.classList.remove("hidden");
-        if (globalDropdownStateNum > 0) {
-            opthr.classList.remove("hidden");
-        }
-    });
-    region.addEventListener("click", (e) => {
-        console.log("clicked upon", e.target.id);
-        window.location.href = `./details/${e.target.id}.html`;
-    });
-    region.addEventListener("mousemove", (e) => {
-        // Keep tooltip offset from the cursor
-        tooltip.style.left = `${e.clientX + 15}px`;
-        tooltip.style.top = `${e.clientY + 15}px`;
-    });
 
-    region.addEventListener("mouseleave", () => {
-        tooltip.classList.add("hidden");
-        if (globalDropdownStateNum == 0) {
-            opthr.classList.add("hidden");
-        }
-    });
-});
-const selector = document.getElementById("color-select");
-const main = document.getElementById("main");
-const lis = document.querySelectorAll(".factsli");
-const stateTt = document.getElementById("tt-alzheimereffectstate");
-console.log("Fact lis", lis);
-selector.addEventListener("change", (e) => {
-    //console.log("global dropdown state:", globalDropdownStateNum);
+const stage = new URLSearchParams(location.search).get("stage");
+const selectedStage = ["1", "2", "3"].includes(stage) ? stage : "0";
+const detail = document.querySelector(".detail");
 
-    globalDropdownStateNum = e.target.value;
-    if (globalDropdownStateNum == 0) {
-        opthr.classList.add("hidden");
+if (detail) {
+    const region = regions[document.body.dataset.region];
+    detail.querySelector("p").textContent = region.func;
+    if (selectedStage !== "0") {
+        document.querySelector(".back").href += "?stage=" + selectedStage;
     }
-    let temp = 0;
-    console.log("current numeral index thingy", e.target.value);
-    main.textContent = brainStageData[e.target.value].main;
-    lis.forEach((li) => {
-        li.textContent = brainStageData[e.target.value].bl[temp];
-        temp++;
+    const list = detail.querySelector("ol");
+    ["Early", "Middle", "Late"].forEach((name, index) => {
+        const item = document.createElement("li");
+        if (String(index + 1) === selectedStage) {
+            item.setAttribute("aria-current", "step");
+        }
+        item.innerHTML = `<h3>${name} stage</h3><p>${region.alzStages[index + 1]}</p>`;
+        list.append(item);
     });
-});
+} else {
+    setupAtlas();
+}
+
+function setupAtlas() {
+    const container = document.getElementById("container");
+    const list = document.getElementById("region-list");
+    const stages = document.querySelector(".stages");
+    const hint = document.getElementById("hint");
+    const stageNames = ["Healthy", "Early", "Middle", "Late"];
+    let current = selectedStage;
+    const tooltip = document.getElementById("tooltip");
+    const [title, description, stageName, effect] = tooltip.children;
+    const canHover = matchMedia("(hover: hover) and (min-width: 901px)");
+
+    container.innerHTML = brainSvg;
+    const svg = container.querySelector("svg");
+
+    function preview(id) {
+        if (!canHover.matches) return;
+        tooltip.dataset.region = id;
+        title.textContent = regions[id].name;
+        description.textContent = regions[id].func;
+        stageName.textContent = stageNames[current] + " stage of Alzheimer’s";
+        stageName.hidden = current === "0";
+        effect.textContent = regions[id].alzStages[current];
+        tooltip.hidden = false;
+    }
+
+    for (const [id, [x, y, startX, startY, cx, cy]] of Object.entries(labels)) {
+        const name = regions[id].name;
+        const shape = document.getElementById(id);
+        const item = document.createElement("li");
+        item.dataset.region = id;
+        item.innerHTML = `<a href="details/${id}.html">${name}</a>`;
+        list.append(item);
+
+        const label = document.createElementNS(svg.namespaceURI, "g");
+        const words = ["cingulateGyrus", "occipitalLobe"].includes(id)
+            ? name.split(" ")
+            : [name];
+        label.innerHTML = `
+            <text x="${x}" y="${y}">${words[0]}<tspan x="${x}" dy="1em">${words[1] || ""}</tspan></text>
+            <path d="M${startX} ${startY} L${cx} ${cy}"/>
+            <circle cx="${cx}" cy="${cy}" r="3"/>
+        `;
+        svg.append(label);
+
+        function highlight(active) {
+            shape.classList.toggle("active", active);
+            label.classList.toggle("active", active);
+            item.classList.toggle("active", active);
+        }
+
+        item.addEventListener("mouseenter", () => highlight(true));
+        item.addEventListener("mouseleave", () => highlight(false));
+        item.addEventListener("focusin", () => highlight(true));
+        item.addEventListener("focusout", () => highlight(false));
+        for (const target of [shape, label]) {
+            target.addEventListener("click", () => item.querySelector("a").click());
+            target.addEventListener("mouseenter", () => {
+                highlight(true);
+                preview(id);
+            });
+            target.addEventListener("mouseleave", () => {
+                highlight(false);
+                tooltip.hidden = true;
+            });
+        }
+    }
+
+    function updateStage() {
+        current = stages.querySelector(":checked").value;
+        const query = current === "0" ? "" : "?stage=" + current;
+        for (const link of list.querySelectorAll("a")) {
+            link.search = query;
+        }
+        hint.textContent = current === "0"
+            ? "Select a region to explore its function."
+            : `Select a region to see how ${stageNames[current].toLowerCase()}-stage Alzheimer’s affects it.`;
+        tooltip.hidden = true;
+    }
+
+    stages.querySelector(`[value="${selectedStage}"]`).checked = true;
+    stages.addEventListener("change", updateStage);
+    window.addEventListener("pageshow", updateStage);
+    updateStage();
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") tooltip.hidden = true;
+    });
+}
