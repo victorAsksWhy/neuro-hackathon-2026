@@ -16,6 +16,40 @@ p {
     max-width: 65ch;
 }
 
+header {
+    max-width: 700px;
+    margin: 16px auto;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+header p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+header img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 12px auto;
+}
+
+footer {
+    max-width: 700px;
+    margin: 24px auto 0;
+    padding: 16px;
+    text-align: center;
+    border-top: 1px solid #cbd5e1;
+}
+
+footer p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
 a {
     color: #2563eb;
     text-decoration: none;
@@ -101,7 +135,8 @@ button[type="submit"]:hover {
     margin: auto;
     align-items: center;
     padding: 12px 16px;
-    border: 1px solid black;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
 }
 
 
